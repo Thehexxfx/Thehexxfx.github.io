@@ -1,0 +1,8 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Finishing sign-in</title><p style="font:18px -apple-system,sans-serif;margin:24px">Finishing sign-in...</p>
+<script>
+// Hands the one-time sign-in code to Hector's own agent, which exchanges it privately.
+if (location.search.indexOf("code=") > -1) {
+  location.replace("https://hexxbook-pro-m1.tailcf15a7.ts.net:10000/tesla/callback" + location.search);
+} else { document.body.innerHTML = "<p style='font:18px -apple-system,sans-serif;margin:24px'>Nothing to do here.</p>"; }
+</script>
