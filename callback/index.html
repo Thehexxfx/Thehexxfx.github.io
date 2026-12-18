@@ -1,8 +1,17 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
-<title>Finishing sign-in</title><p style="font:18px -apple-system,sans-serif;margin:24px">Finishing sign-in...</p>
+<title>Finishing sign-in</title>
+<body style="font:18px -apple-system,sans-serif;margin:24px">
+<p id=s>Finishing sign-in...</p>
+<p><a id=go href="#" style="display:none;font-size:20px">Tap here to finish</a></p>
 <script>
 // Hands the one-time sign-in code to Hector's own agent, which exchanges it privately.
-if (location.search.indexOf("code=") > -1) {
-  location.replace("https://hexxbook-pro-m1.tailcf15a7.ts.net:10000/tesla/callback" + location.search);
-} else { document.body.innerHTML = "<p style='font:18px -apple-system,sans-serif;margin:24px'>Nothing to do here.</p>"; }
+var q = location.search;
+if (q.indexOf("code=") > -1) {
+  var u = "https://hexxbook-pro-m1.tailcf15a7.ts.net:10000/tesla/callback" + q;
+  var a = document.getElementById("go"); a.href = u; a.style.display = "inline";
+  document.getElementById("s").textContent = "Sending to AgentHexx... if nothing happens in 3 seconds, tap the link below.";
+  setTimeout(function(){ location.href = u; }, 300);
+} else if (q.indexOf("error") > -1) {
+  document.getElementById("s").textContent = "Tesla returned an error: " + decodeURIComponent(q.slice(1)).replace(/[<>]/g,"");
+} else { document.getElementById("s").textContent = "Nothing to do here."; }
 </script>
